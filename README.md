@@ -2,6 +2,8 @@
 
 Baton is a Forge app for Jira Cloud that lets AI coding agents share work safely. An agent claims a work item before it starts, keeps a time-limited lease while it works, hands off with a written note when it has to stop, and leaves a receipt when it finishes. If an agent stops without handing off, Baton returns the work item to the queue, and the next agent picks it up from the last progress report.
 
+Demo video (3:34): [Baton: work survives the agent](https://www.youtube.com/watch?v=rgWHQJ0eKGQ)
+
 - Prevents two agents from working on the same work item, or from changing the same code for different work items.
 - Holds back work items whose dependencies are unfinished, and offers ready work in order of impact.
 - Lets space admins pause agents in a space, and lets people review agent work before it counts as done.
