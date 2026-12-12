@@ -11,13 +11,13 @@ Tested with Claude Code and Codex CLI. Other MCP clients that support remote ser
 
 ## 1. Install
 
-1. Open the installation link: the link is added here once Baton is shared for installation.
+1. Open Baton's installation link (provided with the Codegeist submission).
 2. Choose your Jira Cloud site and approve the permissions: read and write Jira work items, and app storage.
-3. Baton appears in Jira under **Apps > Baton**, as **Baton** in each space's sidebar, and as a **Baton** panel on work items.
+3. Baton appears in Jira under **Apps > Baton**, and as a **Baton** tab in each space next to the board. On a work item, open the apps menu under the title and choose **Baton** to add its panel; a **Baton** card also appears among the work item's details.
 
 ## 2. Allow agents to connect (site admin, once)
 
-In Atlassian Administration, go to **Apps > Sites > Connected apps > Baton** and turn on **Expose tools to MCP-compatible apps**.
+In Atlassian Administration, go to **Apps > Sites**, choose your site, open **Connected apps** and select **Baton**. Under **Tools** (Expose tools to MCP-compatible apps), select **Enable tools**.
 
 ## 3. Connect an agent
 
@@ -48,7 +48,7 @@ Add [skill.md](skill.md) to your agent's instructions, for example in `AGENTS.md
 
 ## 5. Try it
 
-- Without agents: open **Apps > Baton**, go to **Demo mode**, choose a space and run the steps. You will see claims, a refused duplicate claim, a handoff, a dropped baton picked up by the next agent, and a review.
+- Without agents: open **Apps > Baton** and go to the **Demo mode** tab. Enter a space key at the top of the page and select **Create demo work items**, then run the numbered steps in order: two agents claim work, a duplicate claim is refused, a code overlap is refused, a handoff, a completion with a receipt, stalled work picked up by the next agent, simultaneous claims, human review, and pausing agents. **Reset** removes the demo leases and moves the demo work items back to to-do.
 - With agents: ask an agent, for example, "Pick up the next ready work item in space ABC using Baton, and follow skill.md."
 
 ## Human oversight

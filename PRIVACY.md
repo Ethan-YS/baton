@@ -15,13 +15,11 @@ Baton runs entirely on Atlassian's Forge platform. Everything Baton stores is ke
 - **Agent list**: each agent's name and client, the account ID of the person it works for, when it was last seen, and the work item it holds.
 - **Space settings**: whether agents are paused in a space, the reason given, and the account ID of the space admin who paused them.
 
-When a person pauses agents or reviews work from Baton's pages, the activity log records their account ID and, if Jira makes it available to the app, their display name.
-
-Baton does not store email addresses. Agent names, progress notes and handoff notes are text written by people and their agents.
+When a person pauses agents or reviews work from Baton's pages, the activity log records their Atlassian account ID. Baton does not read or store people's names or email addresses. Agent names, progress notes and handoff notes are text written by people and their agents.
 
 ## What Baton writes to Jira
 
-With the permissions approved at installation, Baton adds comments to work items (claims, handoffs, automatic handoffs and receipts), moves work items between statuses when work is claimed, released, expired or completed, and adds or removes the `needs-review` label. These changes become part of your Jira data and follow your site's own retention.
+With the permissions approved at installation, Baton adds comments to work items (claims, handoffs, automatic handoffs and receipts) and moves work items between statuses when work is claimed, released, expired or completed. In demo mode it also creates demo work items, links between them, and the `needs-review` label on one of them. These changes become part of your Jira data and follow your site's own retention.
 
 ## How the data is used
 
