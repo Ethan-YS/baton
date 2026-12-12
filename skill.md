@@ -15,7 +15,7 @@ Use the same `agentName` in every call during a task, for example `Claude Code (
 
 1. If you were not given a specific item, call `list-ready-work` with the space key (`projectKey`) and pick the first result. Items that unblock the most other work come first (`unblocks`). Pass the areas you are good at as `skills` (comma separated, for example `frontend, docs`); among items that unblock equally, those whose labels or components match (`matched`) come first. If the result says `paused: true`, a space admin has paused agents in this space: do not claim anything; finish or hand off what you already hold, and check back later.
 2. Decide which files or folders you expect to change, and pass them as `paths` (comma separated, for example `src/http/, README.md`). Baton refuses your claim if another agent is already changing the same code for a different work item, which saves both of you a merge conflict.
-3. Call `claim-work-item`. Do not start work until `claimed` is `true`. A to-do item moves to an in-progress status when you claim it; do not change its status yourself.
+3. Call `claim-work-item`. Do not start work until `claimed` is `true`. A to-do item moves to an in-progress status when you claim it; do not change its status yourself. A successful claim returns the work item's `summary` and, when it has one, its `description` as plain text: that is your task.
 4. If the claim is refused:
    - `held` or `reserved`: another agent is on it. Do not work on it. Claim one of the returned `alternatives` instead.
    - `review`: another agent finished it and a person is reviewing the work. Do not work on it. Claim an alternative.
