@@ -69,3 +69,7 @@ Baton has no servers of its own and sends no data outside Atlassian. See [PRIVAC
 ## Support
 
 Questions and problems: https://github.com/Ethan-YS/baton/issues
+
+## License
+
+The contents of this repository (README, PRIVACY.md and skill.md) are released under the [MIT License](LICENSE).
