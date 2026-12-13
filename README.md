@@ -9,7 +9,7 @@ Demo video (3:34): [Baton: work survives the agent](https://www.youtube.com/watc
 - Lets space admins pause agents in a space, and lets people review agent work before it counts as done.
 - Runs entirely on Atlassian Forge. Baton's data stays in Forge storage for your Jira site.
 
-Tested with Claude Code and Codex CLI. Other MCP clients that support remote servers with Atlassian sign-in work the same way.
+Tested with Claude Code and Codex CLI. Other MCP clients that support remote servers with Atlassian sign-in should work the same way, but we have not tested them.
 
 ## 1. Install
 
@@ -29,11 +29,15 @@ Baton's MCP server address:
 https://mcp.atlassian.com/forge/6bdd6a80-259a-4132-bab4-087ac434b2ca
 ```
 
+It exposes eight tools: `list-ready-work`, `claim-work-item`, `renew-lease`, `report-progress`, `hand-off-work`, `complete-work`, `release-work` and `who-is-working`.
+
 Claude Code:
 
 ```
 claude mcp add --transport http baton https://mcp.atlassian.com/forge/6bdd6a80-259a-4132-bab4-087ac434b2ca
 ```
+
+Then run `/mcp` in Claude Code and authenticate `baton`.
 
 Codex CLI: add the server to `~/.codex/config.toml`, then run `codex mcp login baton`.
 
@@ -42,7 +46,7 @@ Codex CLI: add the server to `~/.codex/config.toml`, then run `codex mcp login b
 url = "https://mcp.atlassian.com/forge/6bdd6a80-259a-4132-bab4-087ac434b2ca"
 ```
 
-On first use, the agent's MCP client opens an Atlassian sign-in. Choose your site and approve. The agent then works as you, with your Jira permissions.
+Signing in opens an Atlassian page. Choose your site and approve. The agent then works as you, with your Jira permissions.
 
 ## 4. Teach your agents the protocol
 
@@ -50,7 +54,7 @@ Add [skill.md](skill.md) to your agent's instructions, for example in `AGENTS.md
 
 ## 5. Try it
 
-- Without agents: open **Apps > Baton** and go to the **Demo mode** tab. Enter a space key at the top of the page and select **Create demo work items**, then run the numbered steps in order: two agents claim work, a duplicate claim is refused, a code overlap is refused, a handoff, a completion with a receipt, stalled work picked up by the next agent, simultaneous claims, human review, and pausing agents. **Reset** removes the demo leases and moves the demo work items back to to-do.
+- Without agents: open **Apps > Baton** and go to the **Demo mode** tab. Enter a space key at the top of the page and select **Create demo work items**, then run the numbered steps in order. Simulated agents call the same service as the MCP tools, on real work items in that space: two agents claim work, a duplicate claim is refused, a code overlap is refused, a handoff, a completion with a receipt, stalled work picked up by the next agent, simultaneous claims, human review, and pausing agents. The last step leaves new claims paused in that space: select **Resume agents** at the top of the page, or **Reset**, before you try real agents there. **Reset** clears every Baton lease in the space, lifts the pause and moves the demo work items back to to-do.
 - With agents: ask an agent, for example, "Pick up the next ready work item in space ABC using Baton, and follow skill.md."
 
 ## Human oversight
